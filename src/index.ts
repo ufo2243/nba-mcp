@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { pathToFileURL } from "node:url";
+import { realpathSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { registerNbaTools } from "./tools.js";
 
 export function createServer(): McpServer {
@@ -40,5 +41,9 @@ if (isMainModule()) {
 }
 
 function isMainModule(): boolean {
-  return process.argv[1] !== undefined && import.meta.url === pathToFileURL(process.argv[1]).href;
+  if (process.argv[1] === undefined) {
+    return false;
+  }
+
+  return realpathSync(process.argv[1]) === fileURLToPath(import.meta.url);
 }

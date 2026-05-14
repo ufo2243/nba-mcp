@@ -1,6 +1,6 @@
 {
   "name": "nba-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Model Context Protocol server for NBA live data and stats from NBA.com.",
   "license": "MIT",
   "type": "module",
